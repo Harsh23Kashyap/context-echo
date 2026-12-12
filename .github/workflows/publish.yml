@@ -1,0 +1,47 @@
+name: Validate and publish Context Echo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: context-echo-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy==1.26.4 scipy==1.13.1
+      - name: Preserve first results and verify saved-output arithmetic
+        run: |
+          python check_release.py
+          temp_check=$(mktemp -d)
+          cp -R study inputs results "$temp_check/"
+          python "$temp_check/study/check.py"
+          python study/check_projection.py
+          node --check website/app.mjs
+          node study/check_site.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: website
+      - name: Wait for artifact metadata
+        run: sleep 10
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

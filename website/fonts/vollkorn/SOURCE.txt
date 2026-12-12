@@ -1,0 +1,13 @@
+Font: Vollkorn
+Designer: Friedrich Althausen
+Licence: SIL Open Font License 1.1 (ofl/)
+Licence files: OFL.txt
+Source: https://fonts.google.com/specimen/Vollkorn
+CSS2 request: https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&display=swap
+Retrieved: 2026-12-12 (UTC) by fonts.py (/ui skill)
+Files:
+  vollkorn-italic-400-900-latin.woff2  (italic 400 900, latin)
+  vollkorn-normal-400-900-latin.woff2  (normal 400 900, latin)
+  OFL.txt  (licence)
+
+Licence reminder: keep the licence file with the fonts; do not sell the fonts on their own.

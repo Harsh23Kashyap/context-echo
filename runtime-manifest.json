@@ -1,0 +1,18 @@
+{
+  "website/app.mjs": "c0edd04baeba52d6570fb5d52afadd5794490cff31715298acf7af776b8f14a3",
+  "website/engine.mjs": "43fc5ad31c007a59fe733e1efd1b38b4dcd2c9e9492eafb816c6c0e20ee1f8c3",
+  "website/evidence.json": "b3e09e60eeab53e6a68ccac116e28fb6c07315fd3afd5aa217c23138db3b7111",
+  "website/evidence.json.gz": "a1cbc59c54f1f3d9e9e48934b6695719c254b4879f7eb22d58a463374740e02b",
+  "website/fonts/overpass/OFL.txt": "86e5ff25c701ec446d20b1a85b02ee6d36de8503a7288a4c948f5459809af1f0",
+  "website/fonts/overpass/SOURCE.txt": "17dfc4e2ee81c6d4756a845fbfec2a26ad9a4bc211c7fd848e5bd80f0abb4a57",
+  "website/fonts/overpass/font-face.css": "e314a35caad270418e78d2d779d5c350a0a738aec46af68e171379e2cd08cc91",
+  "website/fonts/overpass/overpass-italic-100-900-latin.woff2": "b396f5e72a253be753d32a8550eeb2ba4ddc50ddd5389d352844a7f212498205",
+  "website/fonts/overpass/overpass-normal-100-900-latin.woff2": "3d4945e84023b8c32d4ea3f6413c80a0bfc284e2cf924f02093897fdad9dafbd",
+  "website/fonts/vollkorn/OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
+  "website/fonts/vollkorn/SOURCE.txt": "539ea14a07f284db674b4c446a9103b08347e8b4a23cb668461d4729b8601930",
+  "website/fonts/vollkorn/font-face.css": "f73c525752084e6b4a48c93ad49929d40fdcc892a1e7abc6ecf83e0608979ed7",
+  "website/fonts/vollkorn/vollkorn-italic-400-900-latin.woff2": "9f455bc807632f66cf74f5e69e5015d47f79b3cf6020e302af12e84b4c2a5280",
+  "website/fonts/vollkorn/vollkorn-normal-400-900-latin.woff2": "9378262a1abcdfc33f742dc59ee336e7d572f453f17437839ab7f1149c99e1a5",
+  "website/index.html": "b9980d20403bd6902b063314e56cf5602a298f0214b0458d8571e32eb8839eca",
+  "website/style.css": "a740e3dc02ac79361d5f479e5fca05ae3f311ea5e18442623c6ab4dc2e154530"
+}

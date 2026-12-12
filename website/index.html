@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A measured review of context agreement and early exit in pretrained tabular outlier detection."
+    />
+    <title>Context Echo — when agreement does not stop computation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to review desk</a>
+    <header>
+      <a class="wordmark" href="#"
+        >Context <i>Echo</i><span class="mark" aria-hidden="true">))</span></a
+      >
+      <nav aria-label="Main">
+        <a href="#desk">Review desk</a><a href="#study">The study</a
+        ><a href="https://github.com/Harsh23Kashyap/context-echo"
+          >Code & evidence ↗</a
+        >
+      </nav>
+      <button id="theme" aria-label="Use light theme">Light</button>
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">OUTLIER DETECTION / CONTEXT AGREEMENT</p>
+          <h1>Can agreement<br />tell us when<br />to <em>stop?</em></h1>
+          <p class="intro">
+            Two views of the same query. Ten model layers. A rule that waits for
+            stable agreement before stopping.
+          </p>
+          <a class="cta" href="#desk"
+            >Inspect a saved run <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <aside class="finding" aria-labelledby="finding-title">
+          <p class="eyebrow">THE FIRST FINDING</p>
+          <h2 id="finding-title">It kept<br />waiting.</h2>
+          <div class="counter">
+            <strong>0<span>/256</span></strong
+            ><span>agreement-triggered exits</span>
+          </div>
+          <div class="mini-layers" aria-hidden="true">
+            <b>1</b><b>2</b><b>3</b><b>4</b><b class="cap">5 / CAP</b><b>6</b
+            ><b>7</b><b>8</b><b>9</b><b>10</b>
+          </div>
+          <p>
+            Every condition reached the forced depth cap. The proposed rule
+            matched the fixed paired-depth control and saved no logical
+            computation.
+          </p>
+          <p class="fine">
+            Primary: Δ AUROC 0.00 pp; dataset-bootstrap interval [0.00, 0.00].
+            Identical routing in this experiment is not a general equivalence
+            guarantee.
+          </p>
+        </aside>
+      </section>
+      <section id="desk" class="desk" tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / SAVED-INFERENCE REVIEW DESK</p>
+            <h2>Where did stability break?</h2>
+          </div>
+          <p>
+            Compare a condition, walk its layers,<br />and keep a source-bound
+            review.
+          </p>
+        </div>
+        <div id="loading" role="status">Loading the 256 saved conditions…</div>
+        <div id="error" role="alert" hidden>
+          <p>
+            The saved evidence could not be loaded. No values have been
+            substituted.
+          </p>
+          <button id="retry">Retry loading evidence</button>
+        </div>
+        <div id="workspace" hidden>
+          <div class="filters">
+            <fieldset>
+              <legend>Dataset</legend>
+              <div id="datasets" class="segmented">
+                <button data-dataset="optdigits" aria-pressed="true">
+                  Optical digits</button
+                ><button data-dataset="pendigits" aria-pressed="false">
+                  Pen digits</button
+                ><button data-dataset="landsat" aria-pressed="false">
+                  Landsat</button
+                ><button data-dataset="pageblocks" aria-pressed="false">
+                  Page blocks
+                </button>
+              </div>
+            </fieldset>
+            <div class="filter-row">
+              <label
+                >Seed<select id="seed">
+                  <option value="0">0</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                </select></label
+              ><label
+                >Context pollution<select id="rate">
+                  <option value="0">0%</option>
+                  <option value="0.05">5% nominal</option>
+                  <option value="0.1">10% nominal</option>
+                  <option value="0.2" selected>20% nominal</option>
+                </select></label
+              >
+              <fieldset>
+                <legend>Contamination mode</legend>
+                <div id="modes" class="segmented">
+                  <button data-mode="heldout" aria-pressed="true">
+                    Held-out anomalies</button
+                  ><button data-mode="siblings" aria-pressed="false">
+                    Query siblings
+                  </button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+          <p id="condition" class="condition" aria-live="polite"></p>
+          <div class="plot-layout">
+            <div class="plot-sheet">
+              <div class="plot-title">
+                <h3>Ranking quality across depth</h3>
+                <span>AUROC · higher is better</span>
+              </div>
+              <div id="quality"></div>
+              <div class="legend">
+                <span class="series a">Context A</span
+                ><span class="series b">Context B</span
+                ><span class="series pair">Paired mean</span>
+              </div>
+              <div class="playback">
+                <button id="prev" aria-label="Previous layer">←</button
+                ><button id="play">Play layers</button
+                ><button id="next" aria-label="Next layer">→</button
+                ><label
+                  >Inspect layer
+                  <input
+                    type="range"
+                    id="depth"
+                    min="1"
+                    max="10"
+                    value="5"
+                  /><output id="depth-value">5</output></label
+                >
+              </div>
+              <p class="fine">
+                Inspection does not change the frozen route. Layers after the
+                cap were collected for research; they are not free to the
+                policy.
+              </p>
+            </div>
+            <aside class="route-panel">
+              <p class="eyebrow">FROZEN DECISION</p>
+              <h3 id="decision"></h3>
+              <p id="route-text"></p>
+              <div id="stability"></div>
+              <div class="legend">
+                <span class="series a">Cross-context ≥ 0.80</span
+                ><span class="series b">Consecutive-layer ≥ 0.90</span>
+              </div>
+              <p id="step-status" class="fine"></p>
+            </aside>
+          </div>
+          <div class="comparison">
+            <div>
+              <h3>Compare the decision</h3>
+              <p>
+                Both contexts count toward the budget.<br />Layer-equivalents
+                are a logical proxy, not measured speed.
+              </p>
+              <div id="policies" class="segmented">
+                <button data-policy="agreement" aria-pressed="true">
+                  Agreement rule</button
+                ><button data-policy="pair5" aria-pressed="false">
+                  Paired depth 5</button
+                ><button data-policy="single10" aria-pressed="false">
+                  Single depth 10
+                </button>
+              </div>
+              <details>
+                <summary>Other registered controls</summary>
+                <label
+                  >Inspect a control<select id="control">
+                    <option value="">Choose…</option>
+                    <option value="pair3">Paired depth 3</option>
+                    <option value="pair4">Paired depth 4</option>
+                    <option value="single5">Single depth 5</option>
+                    <option value="matched_single">
+                      Matched single-context depth
+                    </option>
+                  </select></label
+                >
+              </details>
+            </div>
+            <dl id="metrics" aria-live="polite"></dl>
+          </div>
+          <p class="fine" id="budget-note">
+            A cheaper control matters: across the 32 primary conditions, fixed
+            paired depth 3 averages AUROC 0.466 at six logical
+            layer-equivalents; the capped rule averages 0.406 at ten. This is a
+            descriptive secondary comparison, not a tested general improvement.
+          </p>
+          <div class="review-row">
+            <div>
+              <h3>Keep your review</h3>
+              <p class="fine">
+                Notes stay in this browser. A review records the condition,
+                policy, inspected depth and saved evidence hashes.
+              </p>
+              <label for="note">Your observation</label
+              ><textarea
+                id="note"
+                rows="3"
+                maxlength="3000"
+                placeholder="What would you check before trusting an exit rule here?"
+              ></textarea>
+              <div class="actions">
+                <button id="save">Save note</button
+                ><button id="clear">Clear</button
+                ><button id="undo" disabled>Undo clear</button
+                ><button id="export" class="primary">Export review ↓</button>
+              </div>
+              <p id="note-status" role="status"></p>
+            </div>
+            <div class="numeric-callout">
+              <p class="eyebrow">EXACT VALUES</p>
+              <h3>Read the numbers<br />behind the lines.</h3>
+              <p>
+                Every depth, all seven policies, and twelve queries chosen by
+                row hash rather than outcome.
+              </p>
+              <button id="numbers">Open numeric evidence ↗</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="study" class="study">
+        <p class="eyebrow">02 / WHAT THIS TEST ADDS</p>
+        <h2>A stress test for a<br />plausible shortcut.</h2>
+        <div class="study-grid">
+          <p>
+            OutFormer studies pretrained tabular outlier detection. The later
+            early-exit paper motivates asking whether deeper computation always
+            helps. Here, I tested a different, label-free shortcut: stop when
+            two context bags agree and the alert ranking stays stable.
+          </p>
+          <div>
+            <h3>The answer here is narrower.</h3>
+            <p>
+              The rule was too conservative to stop in any of 256 conditions.
+              This desk makes the failure inspectable: check whether
+              cross-context agreement or layer-to-layer stability was missing,
+              and compare against fixed-depth controls.
+            </p>
+            <p>
+              This is an authored diagnostic using a public checkpoint, not a
+              reproduction of the trained ROUT router or the papers’ full
+              benchmark.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>Read the protocol and primary result</summary>
+          <p>
+            Four datasets × eight seeds × two contamination modes × four rates.
+            Each condition has 512 queries (128 designated anomalies) and two
+            disjoint 512-row context bags. Starting at depth 3, the rule
+            requires two consecutive transitions with alert-set Jaccard ≥ 0.80
+            across bags and ≥ 0.90 across layers. Otherwise it caps at depth 5.
+          </p>
+          <p>
+            The primary comparison uses 32 held-out 20% nominal pollution
+            conditions. Agreement minus paired depth-5 AUROC is 0 on all four
+            dataset means, with an exact 256-resample dataset-bootstrap interval
+            [0, 0] and sign-flip p = 1. Four selected datasets, including two
+            digit tasks, support limited population inference.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/context-echo/blob/main/PROTOCOL.md"
+              >Frozen protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/context-echo/blob/main/FINDINGS.md"
+              >Findings and limitations</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>Data, preprocessing and model boundaries</summary>
+          <p>
+            UCI optical digits, pen digits, Landsat and page blocks are
+            converted into controlled anomaly tasks. Three original train/test
+            boundaries are retained; page blocks uses an authored stratified
+            split. Real-world anomaly semantics, document independence and
+            current operational performance are not established.
+          </p>
+          <p>
+            Query-sibling contamination deliberately correlates target
+            identities between the bags; held-out contamination uses distinct
+            training anomalies. Nominal 5%, 10% and 20% rates become 25, 51 and
+            102 of 512 rows. The clean conditions are duplicated across mode
+            labels, not independent evidence.
+          </p>
+          <p>
+            Each context fits its own normalization and explicit quantile
+            transform. This is a documented preprocessing deviation. The
+            unchanged 10-layer checkpoint records epoch 1799; exact paper
+            pretraining provenance is not established. Labels construct and
+            evaluate the controlled tasks; they are not inputs to the stopping
+            rule.
+          </p>
+        </details>
+        <details>
+          <summary>Validation, secondary results and source papers</summary>
+          <p>
+            The frozen checker independently reconstructs ranking metrics, exact
+            alert counts and stopping decisions for 9,472 metric records. It
+            does not independently refit the backbone or regenerate every
+            transformed input. All ten layers were executed in this research
+            run; no latency saving was measured.
+          </p>
+          <div id="secondary"></div>
+          <p>
+            <a href="https://proceedings.mlr.press/v306/ding26s.html"
+              >From Zero to Hero — ICML 2026</a
+            >
+            ·
+            <a href="https://arxiv.org/abs/2609.32898"
+              >When Less Compute Is More — preprint</a
+            >
+            ·
+            <a href="https://huggingface.co/MacrOData-CMU/OutFormer"
+              >Checkpoint</a
+            >
+            · <a href="https://github.com/psorus/Outformer">Upstream code</a>
+          </p>
+          <p>
+            UCI data are CC BY 4.0; font licenses and external-code boundaries
+            are recorded in the repository. External source code is not bundled.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Context Echo</span
+      ><a href="https://github.com/Harsh23Kashyap/context-echo"
+        >Reproduce & inspect the saved evidence ↗</a
+      >
+    </footer>
+    <dialog id="numeric" aria-labelledby="numeric-title">
+      <div class="dialog-head">
+        <h2 id="numeric-title">Numeric evidence</h2>
+        <button id="close">Close</button>
+      </div>
+      <p id="numeric-condition"></p>
+      <div id="numeric-body"></div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
