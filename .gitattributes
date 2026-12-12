@@ -1,1 +1,4 @@
 inputs/*.npz -text
+website/fonts/**/OFL.txt -text
+website/*.gz -text
+results/logits/*.npz -text
