@@ -1,0 +1,162 @@
+[
+  {
+    "dataset": "optdigits",
+    "seed": 0,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "optdigits",
+    "seed": 1,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "optdigits",
+    "seed": 2,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "optdigits",
+    "seed": 3,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "optdigits",
+    "seed": 4,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "optdigits",
+    "seed": 5,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "optdigits",
+    "seed": 6,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "optdigits",
+    "seed": 7,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 0,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 1,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 2,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 3,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 4,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 5,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 6,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pendigits",
+    "seed": 7,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 0,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 1,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 2,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 3,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 4,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 5,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 6,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "landsat",
+    "seed": 7,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 0,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 1,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 2,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 3,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 4,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 5,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 6,
+    "max_error": 0.0
+  },
+  {
+    "dataset": "pageblocks",
+    "seed": 7,
+    "max_error": 0.0
+  }
+]

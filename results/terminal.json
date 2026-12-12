@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "conditions": 256,
+  "context_forward_sweeps": 512,
+  "layer_head_outputs": 5120,
+  "original_forward_checks": 32,
+  "elapsed_seconds": 37.74342226982117,
+  "environment": {
+    "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.4.4.1)]",
+    "torch": "2.15.0",
+    "numpy": "1.26.4",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "device": "mps"
+  },
+  "cost_scope": "All10 layers were collected for research; routing layer-equivalents are a logical policy cost, not measured deployment speedup."
+}

@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "conditions": 256,
+  "metric_records": 9472,
+  "saved_logits": 5242880,
+  "scope": "Independent rank-sum AUROC, grouped-threshold AP, exact top102 counts and label-free routing; source split/identity checks. Does not refit the foundation model or independently regenerate all transformed inputs."
+}
