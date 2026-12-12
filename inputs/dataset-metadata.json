@@ -1,0 +1,65 @@
+[
+  {
+    "dataset": "optdigits",
+    "uci_id": 80,
+    "source_files": [
+      "sources/uci-80/optdigits.tra",
+      "sources/uci-80/optdigits.tes"
+    ],
+    "split": "Original published train/test boundaries preserved",
+    "outlier_class": 0,
+    "features": 64,
+    "train_rows": 3823,
+    "test_rows": 1797,
+    "train_anomalies": 376,
+    "test_anomalies": 178,
+    "npz_sha256": "e1fdf181ca04b1e9e403242982b785966534aaa894b4c9a631763c0345f078ee"
+  },
+  {
+    "dataset": "pendigits",
+    "uci_id": 81,
+    "source_files": [
+      "sources/uci-81/pendigits.tra",
+      "sources/uci-81/pendigits.tes"
+    ],
+    "split": "Original published train/test boundaries preserved",
+    "outlier_class": 0,
+    "features": 16,
+    "train_rows": 7494,
+    "test_rows": 3498,
+    "train_anomalies": 780,
+    "test_anomalies": 363,
+    "npz_sha256": "df841efa69fb23ce53d4ad3920b7e430f572b66b71249895ceccd2c51311e485"
+  },
+  {
+    "dataset": "landsat",
+    "uci_id": 146,
+    "source_files": [
+      "sources/uci-146/sat.trn",
+      "sources/uci-146/sat.tst"
+    ],
+    "split": "Original published train/test boundaries preserved",
+    "outlier_class": 4,
+    "features": 36,
+    "train_rows": 4435,
+    "test_rows": 2000,
+    "train_anomalies": 415,
+    "test_anomalies": 211,
+    "npz_sha256": "37ec62262876f21ce1e6982dfff49db3684238a655e05e75cd9cd8a3fb8dc5d7"
+  },
+  {
+    "dataset": "pageblocks",
+    "uci_id": 78,
+    "source_files": [
+      "sources/uci-78/page-blocks.data"
+    ],
+    "split": "Authored single stratified70/30 split, seed20261212; no document IDs available",
+    "outlier_class": "not1",
+    "features": 10,
+    "train_rows": 3831,
+    "test_rows": 1642,
+    "train_anomalies": 392,
+    "test_anomalies": 168,
+    "npz_sha256": "b584e15e655cccc97870aab86fbf33c19fb4b6936e44cb89633d9102b7e84c09"
+  }
+]

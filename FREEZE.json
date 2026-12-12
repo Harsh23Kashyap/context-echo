@@ -1,0 +1,24 @@
+{
+  "state": "before_empirical_model_outputs",
+  "sha256": {
+    "PROTOCOL.md": "f6b2757928684b75bbbeb7172164ba2822834c5a86f1eaa0e1737b7d0f2bfa8f",
+    "PAPER_NOTES.md": "b165ba15806dc0cfac306a2a8863a2e308d266dcb8af16cfc5cae295988a61ea",
+    "requirements.txt": "ebc48fbcd59ea7f2c979f3d4991dcfd34cde75e43d5433b4e5ef9f649a526de3",
+    "study/acquire.py": "69dfdd0cb23106474a387c9c26eec2ae6a4afd83137f0e4d478be3a95386377d",
+    "study/analyze.py": "37401482df25fc450b288c66871bb5cec6f11249ef8437756e240604c95657c4",
+    "study/check.py": "75d82d0dbed66515c73ff00fd4395a9391be81ea5555396490cc0290f70d17e6",
+    "study/cohort.py": "d687008c424b816b716193fe291e232baa27035b4493e33e8bbed34e7b30b609",
+    "study/model.py": "515c94ca25d93472547d3ea4f434100b5ef1c879ff5264b2384f62605117278f",
+    "study/policies.py": "9629f177bf9b8846f13383ba72d4d5496bf7e02c63f84afbacc46d1f6191a434",
+    "study/preflight.py": "a62dde67fdf3df50eed7d17c921b30f4419b28fba2e4e8903b02c125fa32460d",
+    "study/prepare.py": "8981f70f6ae96073bfb7db89b7af039298979a681928a8d20bd067b052e08691",
+    "study/run.py": "ae26e54f32c2b4d08f9842ef6fd16aca956b7a0c92caf163f43d4a033250f3c6",
+    "inputs/cohort-manifest.json": "eb0e08e2181754f40ec01853737ad7503be5071427871c684aa50f9c81fc50dd",
+    "inputs/dataset-metadata.json": "629de5874c7d2b1fe95b5b4ae231df39542912ff9fa949d7b8c48f3aa398697e",
+    "inputs/landsat.npz": "37ec62262876f21ce1e6982dfff49db3684238a655e05e75cd9cd8a3fb8dc5d7",
+    "inputs/optdigits.npz": "e1fdf181ca04b1e9e403242982b785966534aaa894b4c9a631763c0345f078ee",
+    "inputs/pageblocks.npz": "b584e15e655cccc97870aab86fbf33c19fb4b6936e44cb89633d9102b7e84c09",
+    "inputs/pendigits.npz": "df841efa69fb23ce53d4ad3920b7e430f572b66b71249895ceccd2c51311e485",
+    "inputs/upstream-files.json": "d64a7a9a6faa1787774776ae05c28e973252a260f65a0e678f34da99771a5a45"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/psorus/Outformer",
+  "commit": "9ae83ca780006b135e77ffed6806a09ed654707f",
+  "sha256": {
+    "pfns/transformer.py": "51a2de44538ecb6f34d6a6d59171dbf07ad929fddc6fd852701f9f27f4ce3f63",
+    "pfns/layer.py": "a0ef9424b0e84f3b00c031bdf5d8b2b7fc6b83c894514d456f42c0750a90c36f",
+    "pfns/utils.py": "279d1b663501d8da75953fda5bc4bb9373d0b622782b818c0d65e071156ffb25",
+    "pfns/encoders.py": "a6e81eff6b39adc545875c02d92c46c416e4556433fb0457645251ac066d6618",
+    "pfns/positional_encodings.py": "3e56dbac5f972da54fc53025e10af84b25169fd974a185b1f485094552fc9086"
+  },
+  "checkpoint_repository": "MacrOData-CMU/OutFormer",
+  "checkpoint_revision": "e3c531bc53640d5933de304fc25508946c2988e7",
+  "checkpoint_sha256": "131c67fb17fd23727487338df2260898248ed6c4c07f3838686237b0803aa346",
+  "checkpoint_bytes": 542597188,
+  "checkpoint_metadata_epoch": 1799,
+  "checkpoint_parameters": 45190658,
+  "code_redistribution": "Upstream source remains external; no explicit repository license found. Do not vendor or relicense.",
+  "checkpoint_metadata_license": "MIT"
+}
