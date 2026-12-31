@@ -867,3 +867,20 @@ caption {
     animation: none !important;
   }
 }
+
+@media (max-width: 700px) {
+  nav { flex-wrap: wrap; }
+  .opening { grid-template-columns: minmax(0, 1fr); }
+  h1, h2, h3, .intro { overflow-wrap: anywhere; }
+  .mini-layers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .counter { flex-wrap: wrap; gap: 0.75rem; }
+  select { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+}
+
+@media (max-width: 700px) {
+  .comparison, .review-row, .study-grid { grid-template-columns: minmax(0, 1fr); }
+  .comparison > *, .comparison details { min-width: 0; }
+  .segmented button { min-width: 0; overflow-wrap: anywhere; }
+  #metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #metrics > div, #metrics dd { min-width: 0; overflow-wrap: anywhere; }
+}

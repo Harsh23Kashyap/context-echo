@@ -1,4 +1,5 @@
 {
+  "website/404.html": "e8cb737bff2c5261402ccbbceacbd921e1b588a7049aea6f023f907959422da4",
   "website/app.mjs": "c0edd04baeba52d6570fb5d52afadd5794490cff31715298acf7af776b8f14a3",
   "website/engine.mjs": "43fc5ad31c007a59fe733e1efd1b38b4dcd2c9e9492eafb816c6c0e20ee1f8c3",
   "website/evidence.json": "b3e09e60eeab53e6a68ccac116e28fb6c07315fd3afd5aa217c23138db3b7111",
@@ -13,6 +14,6 @@
   "website/fonts/vollkorn/font-face.css": "f73c525752084e6b4a48c93ad49929d40fdcc892a1e7abc6ecf83e0608979ed7",
   "website/fonts/vollkorn/vollkorn-italic-400-900-latin.woff2": "9f455bc807632f66cf74f5e69e5015d47f79b3cf6020e302af12e84b4c2a5280",
   "website/fonts/vollkorn/vollkorn-normal-400-900-latin.woff2": "9378262a1abcdfc33f742dc59ee336e7d572f453f17437839ab7f1149c99e1a5",
-  "website/index.html": "b9980d20403bd6902b063314e56cf5602a298f0214b0458d8571e32eb8839eca",
-  "website/style.css": "a740e3dc02ac79361d5f479e5fca05ae3f311ea5e18442623c6ab4dc2e154530"
+  "website/index.html": "6a7c6875c6209ae078c7cd8618701f75b29c37fb11f14a228c25eb9fc94f0266",
+  "website/style.css": "81520556eabd8a04b48bef4bb26db1484a709882062879777c3ca0b3bfd71d78"
 }
