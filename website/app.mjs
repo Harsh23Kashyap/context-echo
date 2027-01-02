@@ -44,6 +44,7 @@ function line(points, color, dash = "") {
 function chart(
   series,
   {
+    width = 600,
     height = 250,
     depth = state.depth,
     thresholds = [],
@@ -51,7 +52,7 @@ function chart(
     maxDepth = 10,
   } = {},
 ) {
-  const W = 600,
+  const W = width,
     H = height,
     L = 42,
     R = 18,
@@ -80,14 +81,10 @@ function chart(
   }
   return s + "</svg>";
 }
-function draw() {
-  const c = findCell(data, state),
-    m = c.methods[state.policy];
-  $("condition").textContent =
-    `${names[c.dataset]} · seed ${c.seed} · ${c.mode === "heldout" ? "held-out anomalies" : "query siblings"} · ${Math.floor(c.nominal_rate * 512)}/512 polluted context rows (${pct(c.actual_context_pollution)}) · 512 queries`;
-  buttons("datasets", "dataset", state.dataset);
-  buttons("modes", "mode", state.mode);
-  buttons("policies", "policy", state.policy);
+function plotWidth(id) {
+  return Math.max(190, Math.min(600, Math.floor($(id).getBoundingClientRect().width)));
+}
+function drawPlots(c) {
   $("quality").innerHTML = chart(
     [
       { color: "#235e80", values: c.layers.map((v) => v.single_a.auroc) },
@@ -99,6 +96,7 @@ function draw() {
       { color: "#526823", values: c.layers.map((v) => v.paired.auroc) },
     ],
     {
+      width: plotWidth("quality"),
       title: `${names[c.dataset]}, seed ${c.seed}: AUROC across ten depths; numeric alternative below`,
     },
   );
@@ -115,6 +113,7 @@ function draw() {
       },
     ],
     {
+      width: plotWidth("stability"),
       height: 240,
       maxDepth: 5,
       thresholds: [
@@ -125,6 +124,26 @@ function draw() {
         "Cross-context and consecutive-layer alert-set Jaccard through the depth-five cap",
     },
   );
+}
+let renderedPlotWidths = [];
+const plotSizeObserver = new ResizeObserver(() => {
+  const nextWidths = [plotWidth("quality"), plotWidth("stability")];
+  if (nextWidths.every((width, index) => width === renderedPlotWidths[index])) return;
+  renderedPlotWidths = nextWidths;
+  if (data) drawPlots(findCell(data, state));
+});
+plotSizeObserver.observe($("quality"));
+plotSizeObserver.observe($("stability"));
+
+function draw() {
+  const c = findCell(data, state),
+    m = c.methods[state.policy];
+  $("condition").textContent =
+    `${names[c.dataset]} · seed ${c.seed} · ${c.mode === "heldout" ? "held-out anomalies" : "query siblings"} · ${Math.floor(c.nominal_rate * 512)}/512 polluted context rows (${pct(c.actual_context_pollution)}) · 512 queries`;
+  buttons("datasets", "dataset", state.dataset);
+  buttons("modes", "mode", state.mode);
+  buttons("policies", "policy", state.policy);
+  drawPlots(c);
   $("decision").textContent =
     `Depth ${c.route.depth} · ${c.route.reason === "agreement" ? "agreement exit" : "forced cap"}`;
   $("route-text").textContent =
